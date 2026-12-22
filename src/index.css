@@ -1,0 +1,124 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Brand palette, taken from the RentaZi logo. */
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+  --color-navy: #14233f;
+  --color-navy-950: #0a1426;
+  --color-teal: #12a89d;
+  --color-teal-600: #0e8f86;
+  --color-sky: #2ba9e1;
+  --color-sunset: #f7831f;
+  --color-sunset-600: #e56f0b;
+  --color-mist: #f5f7fa;
+  --color-cloud: #e6eaf0;
+  --color-slate: #8a94a6;
+  --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Semantic tokens that flip in dark mode. */
+@theme inline {
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-canvas: var(--canvas);
+  --color-field: var(--field);
+}
+
+:root {
+  --ink: #14233f;
+  --muted: #5d6779;
+  --line: rgba(20, 35, 63, 0.08);
+  --canvas: #eef2f7;
+  --field: rgba(255, 255, 255, 0.6);
+  --glass-bg: rgba(255, 255, 255, 0.58);
+  --glass-strong: rgba(255, 255, 255, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.75);
+  --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 -1px 0 rgba(20, 35, 63, 0.04),
+    0 12px 32px -12px rgba(20, 35, 63, 0.18), 0 2px 6px rgba(20, 35, 63, 0.05);
+  color-scheme: light;
+}
+
+.dark {
+  --ink: #eef3fa;
+  --muted: #9aa6ba;
+  --line: rgba(255, 255, 255, 0.08);
+  --canvas: #0a1426;
+  --field: rgba(255, 255, 255, 0.06);
+  --glass-bg: rgba(24, 38, 66, 0.5);
+  --glass-strong: rgba(28, 44, 76, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 16px 40px -12px rgba(0, 0, 0, 0.55),
+    0 2px 6px rgba(0, 0, 0, 0.25);
+  color-scheme: dark;
+}
+
+/* Liquid glass surfaces. */
+@utility glass {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+@utility glass-strong {
+  background: var(--glass-strong);
+  -webkit-backdrop-filter: blur(36px) saturate(200%);
+  backdrop-filter: blur(36px) saturate(200%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+/* The thin specular highlight along the top edge of glass. */
+@utility sheen {
+  position: relative;
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0) 38%);
+    mix-blend-mode: soft-light;
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  @apply bg-canvas text-ink font-sans antialiased;
+  font-feature-settings: 'cv11', 'ss01';
+  -webkit-tap-highlight-color: transparent;
+}
+
+input[type='date']::-webkit-calendar-picker-indicator,
+input[type='time']::-webkit-calendar-picker-indicator {
+  opacity: 0.55;
+  cursor: pointer;
+}
+.dark input[type='date']::-webkit-calendar-picker-indicator,
+.dark input[type='time']::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+}
+
+input[type='range'] {
+  accent-color: var(--color-teal);
+}
+
+::selection {
+  background: rgba(18, 168, 157, 0.25);
+}
